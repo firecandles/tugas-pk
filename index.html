@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Diary After Midterm Exam</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #ff7e5f;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --warning: #ffc107;
+            --info: #17a2b8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .student-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-item i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .main-content {
+            padding: 30px;
+        }
+        
+        .weeks-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .week-tab {
+            padding: 10px 20px;
+            background-color: white;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .week-tab:hover {
+            background-color: #e9ecef;
+        }
+        
+        .week-tab.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .week-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .week-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .week-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .week-date {
+            font-size: 1rem;
+            opacity: 0.9;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 5px 10px;
+            border-radius: 20px;
+        }
+        
+        .diary-content {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 0 0 10px 10px;
+            margin-bottom: 30px;
+        }
+        
+        .week-summary {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .week-summary p {
+            margin-bottom: 10px;
+        }
+        
+        .activities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .activity-category {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .activity-category h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f2f5;
+        }
+        
+        .activity-category h3 i {
+            color: var(--accent);
+        }
+        
+        .activities-list {
+            margin-top: 15px;
+        }
+        
+        .activity-item {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .activity-item h4 {
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        
+        .activity-item p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+        
+        .activity-reflection {
+            font-style: italic;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 8px;
+            border-radius: 5px;
+            border-left: 3px solid var(--accent);
+            margin-top: 8px;
+        }
+        
+        .reflection-box {
+            background-color: #fff9e6;
+            border-left: 4px solid var(--warning);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .reflection-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #6c757d;
+        }
+        
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #ced4da;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+            border-top: 1px solid #e9ecef;
+            margin-top: 30px;
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--dark);
+        }
+        
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .student-info {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .activities-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .week-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Diary After Midterm Exam</h1>
+            <div class="subtitle">Logbook Kegiatan Mahasiswa - Semester 1</div>
+            
+            <div class="student-info">
+                <div class="info-item">
+                    <i class="fas fa-user"></i>
+                    <div class="label">Nama Lengkap</div>
+                    <div class="value">Muhammad Andrean Eka Saputra</div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-graduation-cap"></i>
+                    <div class="label">Kelas</div>
+                    <div class="value">IF-05-06</div>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-id-card"></i>
+                    <div class="label">NIM</div>
+                    <div class="value">108072500080</div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="btn btn-primary" id="viewAllBtn">
+                    <i class="fas fa-eye"></i> Lihat Semua Minggu
+                </button>
+                <button class="btn btn-secondary" id="addActivityBtn">
+                    <i class="fas fa-plus"></i> Tambah Kegiatan Baru
+                </button>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="weeks-navigation" id="weeksNav">
+                <!-- Week tabs will be generated by JavaScript -->
+            </div>
+            
+            <div id="weeksContent">
+                <!-- Week content will be generated by JavaScript -->
+            </div>
+            
+            <!-- Modal for adding new activity -->
+            <div id="activityModal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <h2>Tambah Kegiatan Baru</h2>
+                    <form id="newActivityForm">
+                        <div class="form-group">
+                            <label for="weekSelect">Minggu ke-</label>
+                            <select id="weekSelect" required>
+                                <option value="">Pilih Minggu</option>
+                                <option value="1">Minggu 1</option>
+                                <option value="2">Minggu 2</option>
+                                <option value="3">Minggu 3</option>
+                                <option value="4">Minggu 4</option>
+                                <option value="5">Minggu 5</option>
+                                <option value="6">Minggu 6</option>
+                                <option value="7">Minggu 7</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="activityType">Jenis Kegiatan</label>
+                            <select id="activityType" required>
+                                <option value="">Pilih Jenis Kegiatan</option>
+                                <option value="kuliah">Kuliah</option>
+                                <option value="olahraga">Olahraga</option>
+                                <option value="organisasi">Organisasi/Komunitas</option>
+                                <option value="lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="activityTitle">Judul Kegiatan</label>
+                            <input type="text" id="activityTitle" placeholder="Contoh: Belajar Pemrograman Web" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="activityDesc">Deskripsi Kegiatan</label>
+                            <textarea id="activityDesc" rows="3" placeholder="Deskripsi detail kegiatan yang dilakukan..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reflection">Refleksi</label>
+                            <textarea id="reflection" rows="3" placeholder="Apa yang dipelajari dari kegiatan ini?"></textarea>
+                        </div>
+                        
+                        <div class="nav-buttons">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Simpan Kegiatan
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="cancelModalBtn">
+                                <i class="fas fa-times"></i> Batal
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- All Weeks View -->
+            <div id="allWeeksView" style="display:none;">
+                <div class="week-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Ringkasan Semua Minggu</h2>
+                </div>
+                <div id="allWeeksContent">
+                    <!-- All weeks content will be generated by JavaScript -->
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn btn-primary" id="backToWeeklyBtn">
+                        <i class="fas fa-arrow-left"></i> Kembali ke Tampilan Mingguan
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2025 Student Diary - Tugas Individu Mahasiswa</p>
+        </footer>
+    </div>
+
+    <script>
+        // Week data with your provided information
+        const weeksData = {
+            1: {
+                period: "10 November 2025 - 14 November 2025",
+                summary: "Pekan ini berlangsung pada tanggal 10 November 2025 sampai dengan 14 November 2025. Pada pekan pertama setelah UTS, di pekan ini saya mengikuti matkul dengan santai untuk refreshing otak setelah UTS, dan untuk olahraga aku olahraga kecil - kecilan kalau ada waktu.",
+                activities: [
+                    { type: "kuliah", title: "Kuliah dengan Santai", desc: "Mengikuti mata kuliah dengan santai untuk refreshing otak setelah UTS", reflection: "Memberikan waktu untuk istirahat sangat penting setelah UTS" },
+                    { type: "olahraga", title: "Olahraga Ringan", desc: "Olahraga kecil-kecilan ketika ada waktu luang", reflection: "Olahraga ringan membantu menjaga kebugaran tubuh" }
+                ],
+                reflection: "Di pekan ini saya memberikan waktu untuk istirahat dan aktivitas ringan setelah UTS sangat penting untuk memulihkan fokus"
+            },
+            2: {
+                period: "17 November 2025 - 21 November 2025",
+                summary: "Pekan ini berlangsung pada tanggal 17 November 2025 sampai dengan 21 November 2025. Memasuki pekan kedua aktivitas perkuliahan terasa semakin berat dan padat karena ada beberapa tugas, Saya harus mengerjakan kuis Matematika Diskrit, algoritma dan pemrogaman dan bahkan saya harus presentasi kalkulus.",
+                activities: [
+                    { type: "kuliah", title: "Kuis Matematika Diskrit", desc: "Mengerjakan kuis Matematika Diskrit yang cukup menantang", reflection: "Perlu persiapan lebih matang untuk kuis berikutnya" },
+                    { type: "kuliah", title: "Kuis Algoritma dan Pemrograman", desc: "Menyelesaikan kuis tentang algoritma dan pemrograman dasar", reflection: "Pemahaman konsep dasar sangat penting" },
+                    { type: "kuliah", title: "Presentasi Kalkulus", desc: "Mempresentasikan materi kalkulus di depan kelas", reflection: "Presentasi membantu memperdalam pemahaman materi" }
+                ],
+                reflection: "Di pekan ini saya belajar bahwa manajemen waktu yang baik menjadi kunci utama dalam menghadapi padatnya aktivitas perkuliahan"
+            },
+            3: {
+                period: "24 November 2025 - 28 November 2025",
+                summary: "Pekan ini berlangsung pada tanggal 24 November 2025 sampai dengan 28 November 2025. Dipekan ini mulai ada beberapa tugas besar dari sebagian matkul seperti matkul Agama, pancasila dan Statistika Hampir semua tugas harus segera diselesaikan.",
+                activities: [
+                    { type: "kuliah", title: "Tugas Besar Agama", desc: "Mengerjakan tugas besar mata kuliah Agama Islam", reflection: "Tugas ini membantu memahami penerapan nilai agama dalam kehidupan" },
+                    { type: "kuliah", title: "Tugas Pancasila", desc: "Menyelesaikan tugas besar mata kuliah Pancasila", reflection: "Pancasila sebagai dasar negara penting untuk dipahami" },
+                    { type: "kuliah", title: "Tugas Statistika", desc: "Mengerjakan tugas besar statistika yang cukup kompleks", reflection: "Statistika membutuhkan ketelitian dalam analisis data" }
+                ],
+                reflection: "Pekan ini melatih saya untuk lebih fokus dan disiplin dalam belajar."
+            },
+            4: {
+                period: "1 Desember 2025 - 5 Desember 2025",
+                summary: "Pekan ini berlangsung pada tanggal 1 Desember 2025 sampai dengan 5 Desember 2025, Di minggu ini kami dikenalkan dengan tugas besar dari pendidikan karakter yaitu PKM / pekan kreativitas mahasiswa lalu kami membentuk beberapa kelompok dan mencari judul untuk PKM tersebut, selain itu saya juga mengerjakan tugas dari matkul lain seperti biasanya.",
+                activities: [
+                    { type: "kuliah", title: "Tugas Rutin Matkul", desc: "Mengerjakan tugas-tugas rutin dari berbagai mata kuliah", reflection: "Konsistensi dalam mengerjakan tugas membantu mengurangi beban" },
+                    { type: "organisasi", title: "Persiapan PKM", desc: "Membentuk kelompok dan mencari judul untuk Pekan Kreativitas Mahasiswa", reflection: "Kerja tim sangat penting dalam menyelesaikan proyek PKM" }
+                ],
+                reflection: "Pada pekan kali ini adalah saya harus benar benar menghemat energi saya agar tidak cepat lelah."
+            },
+            5: {
+                period: "8 Desember 2025 - 12 Desember 2025",
+                summary: "Pekan ini berlangsung pada tanggal 8 Desember 2025 sampai dengan 12 Desember 2025. Pada pekan kelima. kegiatan perkuliahan masih cukup padat. Saya mengerjakan kuis Matematika Diskrit, dan juga aku mulai mencari dataset untuk tugas besar statistika.",
+                activities: [
+                    { type: "kuliah", title: "Kuis Matematika Diskrit", desc: "Mengerjakan kuis Matematika Diskrit lanjutan", reflection: "Soal kuis semakin menantang dan membutuhkan analisis mendalam" },
+                    { type: "kuliah", title: "Mencari Dataset Statistika", desc: "Mencari dataset yang sesuai untuk tugas besar statistika", reflection: "Pemilihan dataset yang tepat menentukan kualitas analisis" }
+                ],
+                reflection: "Pekan ini tidak hanya menuntut pemahaman materi, tetapi juga kreativitas, dan belajar mengolah dataset."
+            },
+            6: {
+                period: "15 Desember 2025 - 19 Desember 2025",
+                summary: "Pekan ini berlangsung pada tanggal 15 Desember 2025 sampai dengan 19 Desember 2025. Pekan keenam menjadi salah satu pekan tersibuk. Saya mengerjakan kuis, tugas modul praktikum dan teori Algoritma dan Pemrograman yang memiliki banyak latihan soal, serta tugas dari Matematika Diskrit dan Kalkulus. Selain itu, saya mempublikasikan artikel untuk UAS dari matkul pancasila dan membuat video bertema zero waste untuk mata kuliah Pancasila.",
+                activities: [
+                    { type: "kuliah", title: "Kuis dan Tugas Algoritma", desc: "Mengerjakan kuis, tugas modul praktikum dan teori Algoritma dan Pemrograman", reflection: "Latihan soal yang banyak membantu memahami konsep dengan baik" },
+                    { type: "kuliah", title: "Tugas Matematika Diskrit", desc: "Menyelesaikan tugas dari mata kuliah Matematika Diskrit", reflection: "Matematika Diskrit membutuhkan logika yang kuat" },
+                    { type: "kuliah", title: "Artikel UAS Pancasila", desc: "Mempublikasikan artikel untuk UAS mata kuliah Pancasila", reflection: "Artikel membantu menyampaikan pemikiran secara sistematis" },
+                    { type: "kuliah", title: "Video Zero Waste", desc: "Membuat video bertema zero waste untuk mata kuliah Pancasila", reflection: "Kreativitas dalam menyampaikan pesan sangat penting" }
+                ],
+                reflection: "Pekan ini melatih saya untuk lebih bertanggung jawab dan konsisten dalam menyelesaikan tugas."
+            },
+            7: {
+                period: "22 Desember 2025 - 26 Desember 2025",
+                summary: "Pekan ini berlangsung pada tanggal 22 Desember 2025 sampai dengan 26 Desember 2025. Pada pekan terakhir perkuliahan ini, saya mengerjakan tugas dari beberapa mata kuliah, serta membuat video podcast untuk mata kuliah Agama Islam.",
+                activities: [
+                    { type: "kuliah", title: "Tugas Akhir Matkul", desc: "Menyelesaikan tugas-tugas akhir dari beberapa mata kuliah", reflection: "Konsistensi sampai akhir semester sangat penting" },
+                    { type: "kuliah", title: "Video Podcast Agama Islam", desc: "Membuat video podcast untuk mata kuliah Agama Islam", reflection: "Podcast sebagai media alternatif pembelajaran yang menarik" }
+                ],
+                reflection: "Pekan ini menjadi penutup dari rangkaian kegiatan perkuliahan yang cukup padat, sekaligus menjadi bahan refleksi bagi saya untuk terus memperbaiki cara belajar ke depannya."
+            }
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Generate week tabs
+            generateWeekTabs();
+            
+            // Generate week content
+            generateWeekContent();
+            
+            // Set first week as active
+            setActiveWeek(1);
+            
+            // Setup event listeners
+            setupEventListeners();
+        });
+        
+        function generateWeekTabs() {
+            const weeksNav = document.getElementById('weeksNav');
+            
+            for (let i = 1; i <= 7; i++) {
+                const weekTab = document.createElement('div');
+                weekTab.className = 'week-tab';
+                weekTab.id = `weekTab${i}`;
+                weekTab.textContent = `Week ${i}`;
+                weekTab.dataset.week = i;
+                
+                weekTab.addEventListener('click', function() {
+                    const weekNum = parseInt(this.dataset.week);
+                    setActiveWeek(weekNum);
+                    // Hide all weeks view if it's showing
+                    document.getElementById('allWeeksView').style.display = 'none';
+                    document.getElementById('weeksContent').style.display = 'block';
+                });
+                
+                weeksNav.appendChild(weekTab);
+            }
+        }
+        
+        function generateWeekContent() {
+            const weeksContent = document.getElementById('weeksContent');
+            
+            for (let i = 1; i <= 7; i++) {
+                const weekContent = document.createElement('div');
+                weekContent.className = 'week-content';
+                weekContent.id = `weekContent${i}`;
+                
+                // Week header
+                const weekHeader = document.createElement('div');
+                weekHeader.className = 'week-header';
+                weekHeader.innerHTML = `
+                    <h2><i class="fas fa-calendar-week"></i> Week ${i} - Diary Aktivitas</h2>
+                    <div class="week-date">${weeksData[i].period}</div>
+                `;
+                weekContent.appendChild(weekHeader);
+                
+                // Week content container
+                const diaryContent = document.createElement('div');
+                diaryContent.className = 'diary-content';
+                
+                // Week summary
+                const weekSummary = document.createElement('div');
+                weekSummary.className = 'week-summary';
+                weekSummary.innerHTML = `<p>${weeksData[i].summary}</p>`;
+                diaryContent.appendChild(weekSummary);
+                
+                // Activities container
+                const activitiesContainer = document.createElement('div');
+                activitiesContainer.className = 'activities-container';
+                activitiesContainer.id = `activitiesContainer${i}`;
+                diaryContent.appendChild(activitiesContainer);
+                
+                // Reflection box
+                const reflectionBox = document.createElement('div');
+                reflectionBox.className = 'reflection-box';
+                reflectionBox.innerHTML = `
+                    <h3><i class="fas fa-lightbulb"></i> Refleksi Minggu ${i}</h3>
+                    <div id="reflectionText${i}"></div>
+                `;
+                diaryContent.appendChild(reflectionBox);
+                
+                weekContent.appendChild(diaryContent);
+                weeksContent.appendChild(weekContent);
+            }
+            
+            // Render data for each week
+            renderAllWeeksData();
+        }
+        
+        function renderAllWeeksData() {
+            for (let weekNum = 1; weekNum <= 7; weekNum++) {
+                renderWeekData(weekNum);
+            }
+        }
+        
+        function renderWeekData(weekNum) {
+            const weekData = weeksData[weekNum];
+            
+            // Clear activities container
+            const activitiesContainer = document.getElementById(`activitiesContainer${weekNum}`);
+            activitiesContainer.innerHTML = '';
+            
+            // Group activities by type
+            const groupedActivities = {
+                kuliah: [],
+                olahraga: [],
+                organisasi: [],
+                lainnya: []
+            };
+            
+            weekData.activities.forEach(activity => {
+                if (groupedActivities[activity.type]) {
+                    groupedActivities[activity.type].push(activity);
+                }
+            });
+            
+            // Create category sections only for types that have activities
+            Object.keys(groupedActivities).forEach(type => {
+                const activities = groupedActivities[type];
+                if (activities.length > 0) {
+                    const categoryElement = document.createElement('div');
+                    categoryElement.className = 'activity-category';
+                    
+                    let icon, title;
+                    switch(type) {
+                        case 'kuliah':
+                            icon = 'fa-graduation-cap';
+                            title = 'Kuliah';
+                            break;
+                        case 'olahraga':
+                            icon = 'fa-running';
+                            title = 'Olahraga';
+                            break;
+                        case 'organisasi':
+                            icon = 'fa-users';
+                            title = 'Organisasi/Komunitas';
+                            break;
+                        case 'lainnya':
+                            icon = 'fa-ellipsis-h';
+                            title = 'Lainnya';
+                            break;
+                    }
+                    
+                    categoryElement.innerHTML = `<h3><i class="fas ${icon}"></i> ${title}</h3>`;
+                    
+                    const activitiesList = document.createElement('div');
+                    activitiesList.className = 'activities-list';
+                    
+                    activities.forEach(activity => {
+                        const activityElement = document.createElement('div');
+                        activityElement.className = 'activity-item';
+                        activityElement.innerHTML = `
+                            <h4>${activity.title}</h4>
+                            <p>${activity.desc}</p>
+                            <div class="activity-reflection"><strong>Refleksi:</strong> ${activity.reflection}</div>
+                        `;
+                        activitiesList.appendChild(activityElement);
+                    });
+                    
+                    categoryElement.appendChild(activitiesList);
+                    activitiesContainer.appendChild(categoryElement);
+                }
+            });
+            
+            // Set reflection text
+            const reflectionText = document.getElementById(`reflectionText${weekNum}`);
+            if (weekData.reflection) {
+                reflectionText.innerHTML = `<p>${weekData.reflection}</p>`;
+            } else {
+                reflectionText.innerHTML = '<p class="empty-state"><i class="fas fa-lightbulb"></i> Belum ada refleksi untuk minggu ini.</p>';
+            }
+        }
+        
+        function setActiveWeek(weekNum) {
+            // Remove active class from all week tabs
+            document.querySelectorAll('.week-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all week content
+            document.querySelectorAll('.week-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Add active class to selected week tab and content
+            document.getElementById(`weekTab${weekNum}`).classList.add('active');
+            document.getElementById(`weekContent${weekNum}`).classList.add('active');
+        }
+        
+        function setupEventListeners() {
+            // Add activity button
+            document.getElementById('addActivityBtn').addEventListener('click', function() {
+                document.getElementById('activityModal').style.display = 'block';
+            });
+            
+            // Cancel modal button
+            document.getElementById('cancelModalBtn').addEventListener('click', function() {
+                document.getElementById('activityModal').style.display = 'none';
+                document.getElementById('newActivityForm').reset();
+            });
+            
+            // View all weeks button
+            document.getElementById('viewAllBtn').addEventListener('click', function() {
+                document.getElementById('weeksContent').style.display = 'none';
+                document.getElementById('allWeeksView').style.display = 'block';
+                renderAllWeeksView();
+            });
+            
+            // Back to weekly view button
+            document.getElementById('backToWeeklyBtn').addEventListener('click', function() {
+                document.getElementById('allWeeksView').style.display = 'none';
+                document.getElementById('weeksContent').style.display = 'block';
+            });
+            
+            // Form submission for new activity
+            document.getElementById('newActivityForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const weekNum = parseInt(document.getElementById('weekSelect').value);
+                const type = document.getElementById('activityType').value;
+                const title = document.getElementById('activityTitle').value;
+                const desc = document.getElementById('activityDesc').value;
+                const reflection = document.getElementById('reflection').value;
+                
+                // Add activity to weeksData
+                weeksData[weekNum].activities.push({
+                    type: type,
+                    title: title,
+                    desc: desc,
+                    reflection: reflection
+                });
+                
+                // Re-render week data
+                renderWeekData(weekNum);
+                
+                // Close modal and reset form
+                document.getElementById('activityModal').style.display = 'none';
+                this.reset();
+                
+                // Show success message
+                alert(`Kegiatan berhasil ditambahkan ke Week ${weekNum}!`);
+                
+                // Switch to that week
+                setActiveWeek(weekNum);
+                document.getElementById('allWeeksView').style.display = 'none';
+                document.getElementById('weeksContent').style.display = 'block';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                const modal = document.getElementById('activityModal');
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.getElementById('newActivityForm').reset();
+                }
+            });
+        }
+        
+        function renderAllWeeksView() {
+            const allWeeksContent = document.getElementById('allWeeksContent');
+            allWeeksContent.innerHTML = '';
+            
+            for (let weekNum = 1; weekNum <= 7; weekNum++) {
+                const weekData = weeksData[weekNum];
+                
+                const weekSummary = document.createElement('div');
+                weekSummary.className = 'week-summary';
+                weekSummary.style.marginBottom = '30px';
+                weekSummary.style.border = '1px solid #e9ecef';
+                weekSummary.style.borderRadius = '10px';
+                weekSummary.style.overflow = 'hidden';
+                
+                let activitiesHTML = '';
+                
+                if (weekData.activities.length === 0) {
+                    activitiesHTML = '<div class="empty-state"><i class="fas fa-calendar-times"></i><p>Belum ada kegiatan untuk minggu ini</p></div>';
+                } else {
+                    activitiesHTML = '<h4>Aktivitas:</h4><ul>';
+                    weekData.activities.forEach(activity => {
+                        activitiesHTML += `<li><strong>${activity.title}</strong> (${activity.type}): ${activity.desc}</li>`;
+                    });
+                    activitiesHTML += '</ul>';
+                }
+                
+                weekSummary.innerHTML = `
+                    <div class="week-header" style="border-radius: 0; margin-bottom: 0;">
+                        <h3><i class="fas fa-calendar-week"></i> Week ${weekNum}</h3>
+                        <div class="week-date">${weekData.period}</div>
+                    </div>
+                    <div style="padding: 20px;">
+                        <div style="margin-bottom: 15px;">
+                            <h4>Ringkasan Minggu:</h4>
+                            <p>${weekData.summary}</p>
+                        </div>
+                        <div style="margin-bottom: 15px;">
+                            <h4>Refleksi Minggu:</h4>
+                            <p>${weekData.reflection || 'Belum ada refleksi untuk minggu ini.'}</p>
+                        </div>
+                        <div>
+                            ${activitiesHTML}
+                        </div>
+                        <div style="text-align: right; margin-top: 15px;">
+                            <button class="btn btn-primary" onclick="setActiveWeek(${weekNum}); document.getElementById('allWeeksView').style.display='none'; document.getElementById('weeksContent').style.display='block';">
+                                <i class="fas fa-edit"></i> Edit Week ${weekNum}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                allWeeksContent.appendChild(weekSummary);
+            }
+        }
+        
+        // Make setActiveWeek available globally for onclick events
+        window.setActiveWeek = setActiveWeek;
+    </script>
+</body>
+</html>
